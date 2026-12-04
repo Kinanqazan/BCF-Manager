@@ -1,5 +1,7 @@
 # BCF Manager
 
+<img src="docs/images/bcf-manager-icon.png" alt="BCF Manager icon" width="96">
+
 [**⬇ Download BCF Manager for Windows**](https://github.com/Kinanqazan/BCF-Manager/releases/latest/download/BCF-Manager-Portable.zip)
 
 *Portable app · No installation needed · Includes camera recognition*
