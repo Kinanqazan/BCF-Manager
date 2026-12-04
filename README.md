@@ -1,6 +1,4 @@
-# BCF Manager
-
-<img src="docs/images/bcf-manager-icon.png" alt="BCF Manager icon" width="96">
+<h1><img src="docs/images/bcf-manager-icon.png" alt="" width="42" align="center"> BCF Manager</h1>
 
 [**⬇ Download BCF Manager for Windows**](https://github.com/Kinanqazan/BCF-Manager/releases/latest/download/BCF-Manager-Portable.zip)
 
