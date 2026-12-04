@@ -1,14 +1,14 @@
 <table align="center" border="0" cellpadding="0" cellspacing="0">
   <tr>
     <td valign="middle"><img src="docs/images/bcf-manager-icon.png" alt="" width="48"></td>
-    <td valign="middle"><h1>BCF Manager</h1></td>
+    <td valign="middle"><h1>BCF Manager for Navisworks Freedom</h1></td>
   </tr>
 </table>
 
 <table align="center">
   <tr>
     <td align="center">
-      <a href="https://github.com/Kinanqazan/BCF-Manager/releases/latest/download/BCF-Manager-Portable.zip"><strong>⬇ Download BCF Manager for Windows</strong></a><br>
+      <a href="https://github.com/Kinanqazan/BCF-Manager/releases/latest/download/BCF-Manager-Portable.zip" style="text-decoration:none"><strong>⬇ Download BCF Manager for Windows</strong></a><br>
       <sub>Portable app · No installation needed · Includes camera recognition</sub>
     </td>
   </tr>
