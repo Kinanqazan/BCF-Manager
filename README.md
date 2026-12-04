@@ -1,8 +1,13 @@
-<h1><img src="docs/images/bcf-manager-icon.png" alt="" width="42" align="center"> BCF Manager</h1>
+<h1><img src="docs/images/bcf-manager-icon.png" alt="" width="48" align="middle"> BCF Manager</h1>
 
-[**⬇ Download BCF Manager for Windows**](https://github.com/Kinanqazan/BCF-Manager/releases/latest/download/BCF-Manager-Portable.zip)
-
-*Portable app · No installation needed · Includes camera recognition*
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Kinanqazan/BCF-Manager/releases/latest/download/BCF-Manager-Portable.zip"><strong>⬇ Download BCF Manager for Windows</strong></a><br>
+      <sub>Portable app · No installation needed · Includes camera recognition</sub>
+    </td>
+  </tr>
+</table>
 
 Spot an issue in Navisworks Freedom, capture its model view, and keep the discussion with the issue. BCF Manager adds a simple project and issue list alongside Freedom, with BCF exchange and PDF reports.
 
