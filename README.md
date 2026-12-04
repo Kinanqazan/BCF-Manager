@@ -1,4 +1,9 @@
-<h1><img src="docs/images/bcf-manager-icon.png" alt="" width="48" align="middle"> BCF Manager</h1>
+<table align="center" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td valign="middle"><img src="docs/images/bcf-manager-icon.png" alt="" width="48"></td>
+    <td valign="middle"><h1>BCF Manager</h1></td>
+  </tr>
+</table>
 
 <table align="center">
   <tr>
