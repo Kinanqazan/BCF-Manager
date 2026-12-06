@@ -1,0 +1,37 @@
+name: Diagnose portable package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare published packages and source build
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path diagnostic | Out-Null
+          foreach ($version in @('v1.0.0', 'v1.0.1')) {
+            gh release download $version --repo '${{ github.repository }}' --pattern BCF-Manager-Portable.zip --dir "diagnostic/$version"
+            if ($LASTEXITCODE -ne 0) { throw 'Release download failed' }
+            Expand-Archive -LiteralPath "diagnostic/$version/BCF-Manager-Portable.zip" -DestinationPath "diagnostic/$version/files"
+            Get-ChildItem "diagnostic/$version/files" -Recurse -File | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
+          }
+          .\build.ps1 -OutputDirectory diagnostic/rebuilt
+          Get-FileHash BCF-Manager.exe -Algorithm SHA256 | Format-List Path, Hash
+          Copy-Item BCF-Manager.exe diagnostic/rebuilt/BCF-Manager.exe
+          Get-AuthenticodeSignature diagnostic/v1.0.1/files/tools/ocr/tesseract.exe | Format-List Status, SignerCertificate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-comparison
+          path: |
+            diagnostic/v1.0.1/files/BCF-Manager.exe
+            diagnostic/rebuilt/BCF-Manager.exe
+          retention-days: 3
