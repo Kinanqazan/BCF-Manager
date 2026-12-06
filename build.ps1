@@ -70,17 +70,20 @@ try {
     Copy-Item -LiteralPath $executable -Destination (Join-Path $stageDirectory "BCF-Manager.exe")
     Get-ChildItem -LiteralPath $ocrDirectory -Force | Copy-Item -Destination $stageOcr -Recurse -Force
     Get-ChildItem -LiteralPath $tessdataDirectory -Force | Copy-Item -Destination $stageTessdata -Recurse -Force
+    @'
+BCF Manager for Navisworks Freedom
+
+Extract the complete ZIP folder, then open BCF-Manager.exe.
+Keep the tools folder beside the app for camera recognition.
+Projects and issues are saved in the app's data folder.
+
+Website: https://kinanqazan.de
+'@ | Set-Content -LiteralPath (Join-Path $stageDirectory 'START HERE.txt') -Encoding UTF8
 
     if (Test-Path -LiteralPath $zipPath -PathType Leaf) {
         Remove-Item -LiteralPath $zipPath -Force
     }
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [System.IO.Compression.ZipFile]::CreateFromDirectory(
-        $stageDirectory,
-        $zipPath,
-        [System.IO.Compression.CompressionLevel]::Optimal,
-        $false
-    )
+    Compress-Archive -Path (Join-Path $stageDirectory '*') -DestinationPath $zipPath -CompressionLevel Optimal
 }
 finally {
     if (Test-Path -LiteralPath $stageDirectory -PathType Container) {

@@ -34,4 +34,5 @@ jobs:
           path: |
             diagnostic/v1.0.1/files/BCF-Manager.exe
             diagnostic/rebuilt/BCF-Manager.exe
+            diagnostic/rebuilt/BCF-Manager-Portable.zip
           retention-days: 3
