@@ -23,4 +23,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$env:GITHUB_REF_NAME" "release/BCF-Manager-Portable.zip" --repo "${{ github.repository }}" --title "BCF Manager $env:GITHUB_REF_NAME" --generate-notes
+          gh release create "$env:GITHUB_REF_NAME" "release/BCF-Manager-Portable.zip" --repo "${{ github.repository }}" --title "BCF Manager $env:GITHUB_REF_NAME" --generate-notes --latest
