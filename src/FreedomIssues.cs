@@ -274,6 +274,7 @@ namespace FreedomIssues
             if (File.Exists(sharedPeoplePath))
                 using (var stream = File.OpenRead(sharedPeoplePath)) people = (List<string>)new XmlSerializer(typeof(List<string>)).Deserialize(stream);
             if (!people.Any(person => String.Equals(person, "BIM Koordinator", StringComparison.CurrentCultureIgnoreCase))) people.Insert(0, "BIM Koordinator");
+            if (!people.Any(person => String.Equals(person, "BIM Manager", StringComparison.CurrentCultureIgnoreCase))) people.Insert(1, "BIM Manager");
             return people;
         }
 
@@ -396,6 +397,7 @@ namespace FreedomIssues
                 removePerson.Click += delegate {
                     if (people.SelectedIndex < 0) return;
                     if (shared && String.Equals(people.SelectedItem.ToString(), "BIM Koordinator", StringComparison.CurrentCultureIgnoreCase)) { MessageBox.Show(dialog, "BIM Koordinator ist die Standardzuweisung und bleibt verfügbar."); return; }
+                    if (shared && String.Equals(people.SelectedItem.ToString(), "BIM Manager", StringComparison.CurrentCultureIgnoreCase)) { MessageBox.Show(dialog, "BIM Manager ist eine Standardperson und bleibt verfügbar."); return; }
                     if (!shared && commonNames.Contains(people.SelectedItem.ToString())) { MessageBox.Show(dialog, "Diese Person gilt für alle Projekte und kann nur in den allgemeinen Einstellungen geändert werden.", "Allgemeine Person", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
                     people.Items.RemoveAt(people.SelectedIndex);
                     if (shared) updateUsers();
