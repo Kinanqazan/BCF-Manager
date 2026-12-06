@@ -338,15 +338,16 @@ namespace FreedomIssues
         {
             var project = shared ? null : projectList.SelectedItem as ProjectInfo;
             if (!shared && project == null) return;
-            using (var dialog = new Form { Text = shared ? "Allgemeine Einstellungen" : "Projekteinstellungen", StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(460, 400), MinimizeBox = false, MaximizeBox = false, FormBorderStyle = FormBorderStyle.FixedDialog, Font = Font, AutoScaleMode = AutoScaleMode.Font })
+            using (var dialog = new Form { Text = shared ? "Allgemeine Einstellungen" : "Projekteinstellungen", StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(460, shared ? 420 : 400), MinimizeBox = false, MaximizeBox = false, FormBorderStyle = FormBorderStyle.FixedDialog, Font = Font, AutoScaleMode = AutoScaleMode.Font })
             {
-                var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18), ColumnCount = 1, RowCount = 6 };
+                var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18), ColumnCount = 1, RowCount = shared ? 7 : 6 };
                 layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28));
                 layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
                 layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
                 layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
                 layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
                 layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+                if (shared) layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
                 var name = new TextBox { Dock = DockStyle.Fill, MaxLength = 120, Text = shared ? "" : project.Name };
                 var people = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false };
                 var commonPeople = SharedPeople();
@@ -411,6 +412,15 @@ namespace FreedomIssues
                 layout.Controls.Add(personEntry, 0, 3);
                 layout.Controls.Add(people, 0, 4);
                 layout.Controls.Add(save, 0, 5);
+                if (shared)
+                {
+                    var website = new LinkLabel { Text = "kinanqazan.de", AutoSize = true, Anchor = AnchorStyles.Right, TextAlign = ContentAlignment.MiddleRight, LinkBehavior = LinkBehavior.HoverUnderline, LinkColor = Color.FromArgb(82, 111, 145), ActiveLinkColor = Color.FromArgb(38, 94, 179), Margin = new Padding(0, 2, 2, 0) };
+                    website.LinkClicked += delegate {
+                        try { Process.Start(new ProcessStartInfo("https://kinanqazan.de") { UseShellExecute = true }); }
+                        catch (Exception error) { MessageBox.Show(dialog, error.Message, "Website konnte nicht geöffnet werden", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                    };
+                    layout.Controls.Add(website, 0, 6);
+                }
                 dialog.Controls.Add(layout);
                 dialog.AcceptButton = save;
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
